@@ -1,5 +1,7 @@
 # InfraCheck
 
+**Repositorio:** https://github.com/p4b3l1t0/infra-check
+
 Herramienta de consola pensada para estudiantes y tareas de infraestructura. Lee un inventario de servicios desde un archivo JSON, comprueba si los puertos TCP responden y deja un reporte legible en pantalla y en un archivo de texto.
 
 ## Que hace el programa
@@ -133,3 +135,7 @@ Ademas se crea un archivo en `reportes/reporte_infra_YYYYMMDD_HHMMSS.txt`.
 ## Autor
 
 Pablo Salinas - Programacion 1 - Infraestructura - ISTEA
+
+## Entrega academica
+
+Si el repositorio es privado, agregar como colaborador de lectura al usuario **juampaweb** para la correccion del trabajo final.
