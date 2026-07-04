@@ -1,0 +1,22 @@
+[
+  {
+    "nombre": "Google DNS",
+    "host": "8.8.8.8",
+    "puerto": 53
+  },
+  {
+    "nombre": "Cloudflare DNS",
+    "host": "1.1.1.1",
+    "puerto": 53
+  },
+  {
+    "nombre": "Servidor web ejemplo",
+    "host": "example.com",
+    "puerto": 443
+  },
+  {
+    "nombre": "Host inexistente (prueba)",
+    "host": "host-que-no-existe.local",
+    "puerto": 80
+  }
+]

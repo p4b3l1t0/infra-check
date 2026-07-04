@@ -1,0 +1,25 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Reportes generados
+reportes/*.txt
+*.log
+
+# PDF de entrega (se envia por mail, no va al repo)
+Salinas_Pablo_Final_Lunes.pdf
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
