@@ -1,49 +1,59 @@
 # InfraCheck
 
-**Repositorio:** https://github.com/p4b3l1t0/infra-check
+Trabajo final de **Programación 1** — Carrera Infraestructura (ISTEA).
 
-Herramienta de consola pensada para estudiantes y tareas de infraestructura. Lee un inventario de servicios desde un archivo JSON, comprueba si los puertos TCP responden y deja un reporte legible en pantalla y en un archivo de texto.
+Lo hice pensando en tareas básicas de infra: a veces hay que revisar si un servicio responde antes de asumir que "está caído todo". Este programa lee una lista de hosts desde un archivo JSON, prueba si el puerto TCP responde y muestra el resultado en pantalla. También guarda un reporte en texto por si lo necesitás después.
 
-## Que hace el programa
+**Repo:** https://github.com/p4b3l1t0/infra-check
 
-1. Carga hosts desde `datos/hosts.json` (o desde otro archivo que indiques).
-2. Valida que cada registro tenga nombre, host y puerto correcto.
+---
+
+## Qué hace
+
+1. Lee el archivo `datos/hosts.json` (o uno que le pases por parámetro).
+2. Valida que cada registro tenga nombre, host y puerto bien cargados.
 3. Intenta conectarse por TCP a cada host/puerto.
-4. Muestra una tabla en consola con colores.
-5. Guarda un reporte en la carpeta `reportes/`.
+4. Muestra una tabla en consola (con colores si el host responde o no).
+5. Guarda un `.txt` en la carpeta `reportes/`.
 
-## Requisitos del sistema
+---
+
+## Qué necesitás para correrlo
 
 - Python 3.10 o superior
-- Conexion a red (para probar hosts reales)
+- Internet (para probar hosts reales del ejemplo)
 - Windows, Linux o macOS
 
-## Instalacion y ejecucion
+---
 
-### 1. Clonar o descargar el repositorio
+## Cómo instalarlo y ejecutarlo
+
+### 1. Clonar el repo
 
 ```bash
 git clone https://github.com/p4b3l1t0/infra-check.git
 cd infra-check
 ```
 
-### 2. Crear y activar el entorno virtual
+### 2. Crear el entorno virtual (venv)
 
-En Windows (PowerShell):
+En la materia vimos que conviene usar `venv` para no mezclar librerías de un proyecto con otro. Cada persona puede recrear el mismo entorno con el `requirements.txt`.
+
+**Windows (PowerShell):**
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-En Linux/macOS:
+**Linux / macOS:**
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-Usamos `venv` para aislar las dependencias del proyecto y evitar conflictos con otros programas Python instalados en la maquina. En un equipo de trabajo, cada desarrollador puede recrear el mismo entorno con `requirements.txt`.
+Cuando el entorno está activo, vas a ver `(venv)` al principio de la línea de la terminal.
 
 ### 3. Instalar dependencias
 
@@ -51,40 +61,39 @@ Usamos `venv` para aislar las dependencias del proyecto y evitar conflictos con 
 pip install -r requirements.txt
 ```
 
-Librerias externas usadas:
+Usé dos librerías externas:
 
-- **tabulate**: formatea tablas en consola y en archivos de reporte.
-- **colorama**: muestra estados OK/FALLA con colores en terminal.
+- **tabulate** — para armar las tablas del reporte y de la consola.
+- **colorama** — para marcar en verde/rojo si el puerto responde o no (en Windows ayuda bastante).
 
-### 4. Ejecutar el programa
+El resto del código usa módulos de la biblioteca estándar (`socket`, `json`, `argparse`, etc.).
 
-Escaneo con configuracion por defecto:
+### 4. Ejecutar
+
+Con la configuración de ejemplo:
 
 ```bash
 python main.py
 ```
 
-Usar otro archivo de hosts:
+Otros ejemplos:
 
 ```bash
+# Usar otro archivo de hosts
 python main.py --archivo datos/mis_servidores.json
-```
 
-Solo ver resultados en pantalla, sin guardar archivo:
-
-```bash
+# Solo ver en pantalla, sin guardar reporte
 python main.py --sin-archivo
-```
 
-Cambiar timeout de conexion:
-
-```bash
+# Esperar más segundos por host
 python main.py --timeout 5
 ```
 
-## Formato del archivo de hosts
+---
 
-El JSON debe ser una lista de objetos con esta estructura:
+## Formato del JSON de hosts
+
+Tiene que ser una lista de objetos así:
 
 ```json
 [
@@ -96,46 +105,59 @@ El JSON debe ser una lista de objetos con esta estructura:
 ]
 ```
 
+En `datos/hosts.json` dejé algunos ejemplos (DNS de Google, Cloudflare, etc.) para probar.
+
+---
+
 ## Estructura del proyecto
 
 ```
 infra-check/
-├── main.py                 # Punto de entrada
+├── main.py                 # Arranca el programa
 ├── modulos/
-│   ├── validadores.py      # Validacion de datos (modulo propio)
-│   ├── escaneo.py          # Logica de conectividad
-│   └── reportes.py         # Salida con tabulate y colorama
+│   ├── validadores.py      # Módulo propio: valida el JSON
+│   ├── escaneo.py          # Prueba conexión TCP
+│   └── reportes.py         # Tabla en consola y archivo de salida
 ├── datos/
-│   └── hosts.json          # Inventario de ejemplo
-├── reportes/               # Reportes generados (se crea al ejecutar)
+│   └── hosts.json
+├── reportes/               # Se crean acá los .txt al ejecutar
 ├── requirements.txt
 └── README.md
 ```
 
-## Ejemplos de salida
+Separé la lógica en módulos para que sea más fácil de leer y mantener. `validadores.py` lo hice yo; el resto también está modularizado con funciones chicas y docstrings.
 
-Al ejecutar el programa veras una tabla similar a:
+---
+
+## Ejemplo de salida
 
 ```
-Servicio          Host        Puerto  Estado  Detalle
-Google DNS        8.8.8.8     53      OK      Puerto accesible
-...
+Escaneando 4 host(s)...
+
+Resultado del escaneo:
+
++------------------+----------+--------+--------+----------------------------+
+| Servicio         | Host     | Puerto | Estado | Detalle                    |
++==================+==========+========+========+============================+
+| Google DNS       | 8.8.8.8  |     53 | OK     | Puerto accesible           |
+| ...              | ...      |    ... | ...    | ...                        |
++------------------+----------+--------+--------+----------------------------+
+
+Resumen: 3/4 servicios respondiendo.
+
+Reporte guardado en: reportes/reporte_infra_20260703_220112.txt
 ```
 
-Ademas se crea un archivo en `reportes/reporte_infra_YYYYMMDD_HHMMSS.txt`.
+---
 
-## Buenas practicas aplicadas
+## Notas del desarrollo
 
-- **PEP 8**: nombres claros, funciones cortas, imports ordenados.
-- **PEP 257**: docstrings en modulos y funciones publicas.
-- **Zen de Python**: codigo simple y legible (`Explicit is better than implicit`), manejo explicito de errores con excepciones, y una sola responsabilidad por modulo.
-- **Modularizacion**: la validacion, el escaneo y los reportes estan separados.
-- **Manejo de errores**: se capturan problemas de archivo, JSON invalido y errores de red.
+- Docstrings en las funciones principales (PEP 257).
+- Código ordenado según PEP 8.
+- Manejo de errores con `try/except` (archivo inexistente, JSON mal formado, errores de red).
+- Uso de listas, diccionarios y tuplas (por ejemplo, `verificar_puerto` devuelve `(estado, detalle)`).
+- Del Zen de Python traté de aplicar *"Explicit is better than implicit"*: en vez de devolver solo True/False, el programa indica por qué falló la conexión.
 
-## Autor
+---
 
-Pablo Salinas - Programacion 1 - Infraestructura - ISTEA
-
-## Entrega academica
-
-Si el repositorio es privado, agregar como colaborador de lectura al usuario **juampaweb** para la correccion del trabajo final.
+**Autor:** Pablo Salinas — Programación 1 — Infraestructura — ISTEA
